@@ -78,6 +78,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;margin-top:-8px;border:solid var(--hneda);border-width:0 3px 3px 0;transform:rotate(45deg)}
 details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
 details p{padding:0 0 18px;max-width:36em}
+details ol{padding:0 0 18px 1.5em;max-width:34em;display:grid;gap:8px}
+details li::marker{font-weight:700}
+#rodic{scroll-margin-top:18px}
 
 /* o hre */
 .ohre{padding:64px 0 56px}
@@ -141,7 +144,7 @@ footer p{max-width:44em}
 <section class="navod" id="navod" tabindex="-1">
  <div class="sirka">
   <h2>Takto ju nainštalujete</h2>
-  <p class="veta">Hra nie je z obchodu Google Play, preto sa mobil pri prvej inštalácii pýta na povolenie. Oranžovo je označené, kam ťuknúť.</p>
+  <p class="veta">Hra nie je z obchodu Google Play, preto sa mobil pri prvej inštalácii pýta na povolenie. Oranžovo je označené, kam ťuknúť. Ak je to mobil dieťaťa, možno ju najprv musí <a href="#rodic" id="kRodicovi">povoliť rodič</a>.</p>
   <ol class="kroky">
    <li class="krok">
     <div class="cislo" aria-hidden="true">1</div>
@@ -172,6 +175,10 @@ footer p{max-width:44em}
 
   <div class="pomoc" id="pomoc">
    <h3>Keď sa niečo zasekne</h3>
+   <details id="rodic"><summary>Píše „Zablokované vašim správcom IT“</summary>
+    <p>Hra ani mobil nie sú pokazené. Na mobile dieťaťa je zapnutý rodičovský dohľad, najčastejšie Google Family Link, a ten nepustí appky mimo Google Play. Povoliť to môže len rodič vo svojom mobile:</p>
+    <ol><li>Otvorte appku Family Link a vyberte dieťa.</li><li>Ťuknite na Ovládanie, potom na Prihlásené zariadenia a vyberte mobil dieťaťa.</li><li>Zapnite Aplikácie z neznámych zdrojov.</li><li>Na mobile dieťaťa znova otvorte TheLastTiger.apk a hru nainštalujte.</li><li>Keď hra beží, voľbu z bodu 3 zase vypnite. Nové verzie sa budú sťahovať ďalej.</li></ol>
+    <p>Názvy v menu sa môžu trochu líšiť. Pri inom rodičovskom dohľade hľadajte povolenie na inštaláciu neznámych aplikácií.</p></details>
    <details><summary>Samsung inštaláciu zablokoval</summary><p>V Nastaveniach mobilu otvorte Zabezpečenie a ochrana súkromia a vypnite Automatické blokovanie (Auto Blocker). Po nainštalovaní hry ho znova zapnite.</p></details>
    <details><summary>Google Play Protect inštaláciu zastavil</summary><p>Ak píše, že appku nepozná alebo že jej vývojára ešte neoveril, ťuknite na Ďalšie podrobnosti a na Napriek tomu inštalovať. Ak by písal, že je škodlivá, neinštalujte ju a stiahnite hru znova z tejto stránky.</p></details>
    <details><summary>Mám starší Android a prepínač tam nie je</summary><p>Na Androide 7 otvorte Nastavenia, Zabezpečenie a zapnite Neznáme zdroje. Po nainštalovaní hry ich znova vypnite.</p></details>
@@ -212,6 +219,9 @@ footer p{max-width:44em}
    $('drobne').textContent='Obaja musíte byť na rovnakej WiFi. Po nainštalovaní hry naskenujte kamarátov kód ešte raz.';
   }
  }
+ // odkaz …/tiger/#rodic sa dá poslať rovno rodičovi
+ function rodic(){if(location.hash==='#rodic'){$('rodic').open=true;$('rodic').scrollIntoView({behavior:'instant'})}}
+ addEventListener('hashchange',rodic);$('kRodicovi').addEventListener('click',function(){rukou=true;$('rodic').open=true});rodic();addEventListener('load',function(){if(!rukou)rodic()});
  addEventListener('touchmove',function(){rukou=true},{passive:true});
  st.addEventListener('click',function(e){
   rukou=false;

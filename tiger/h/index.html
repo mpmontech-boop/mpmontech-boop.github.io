@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Last Tiger, tanková hra pre Android</title>
+<meta name="description" content="Bráňte Oblúk slávy s posledným Tigrom. 150 vĺn, 4 mapy, hra s kamarátmi cez QR kód. Bez reklám a bez platenia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b09">
+<meta property="og:title" content="The Last Tiger">
+<meta property="og:description" content="Tanková hra pre Android. Bez reklám a bez platenia.">
+<meta property="og:image" content="https://mpmontech-boop.github.io/tiger/o/nahlad.jpg">
+<meta property="og:url" content="https://mpmontech-boop.github.io/tiger/">
+<link rel="icon" href="../o/ikona.png">
+<link rel="preload" as="image" href="../o/hero-m.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="../o/hero-d.webp" media="(min-width:900px)" fetchpriority="high">
+<style>
+@font-face{font-family:Stencil;src:url(../o/stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Saira;font-weight:600;src:url(../o/saira-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Saira;font-weight:700;src:url(../o/saira-700.woff2) format("woff2");font-display:swap}
+:root{--dym:#0d0b09;--papier:#f5efe4;--popol:#c3b8a6;--ohen:#ff9320;--lak:#cda350;--hneda:#261b0e;--hneda2:#4a3718;
+--okraj:max(22px,env(safe-area-inset-left));--text:Saira,"Roboto Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--dym);color:var(--papier);font:600 19px/1.42 var(--text);word-spacing:.07em;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--papier);outline-offset:3px}
+h2{font:400 clamp(34px,8.4vw,54px)/1.04 Stencil,var(--text);text-wrap:balance}
+h3{font:700 26px/1.12 var(--text);text-wrap:balance}
+
+/* úvod */
+.uvod{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden;
+padding:max(26px,env(safe-area-inset-top)) var(--okraj) max(24px,env(safe-area-inset-bottom))}
+.uvod picture{position:absolute;inset:0;z-index:-2}
+.uvod picture img{width:100%;height:100%;object-fit:cover;object-position:50% 74%}
+.uvod::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:-1;background:linear-gradient(transparent,rgb(13 11 9/.86) 62%,var(--dym))}
+.logo{width:min(82%,400px)}
+.podlogo{margin-top:14px;font-size:21px;line-height:1.3;max-width:19em;text-shadow:0 1px 10px #000}
+.akcia{display:grid;gap:12px;max-width:460px}
+.tl{display:flex;align-items:center;justify-content:center;min-height:68px;padding:10px 26px;border:0;border-radius:4px;cursor:pointer;
+font:700 29px/1.1 var(--text);text-align:center;text-decoration:none;color:var(--hneda);background:var(--ohen);box-shadow:inset 0 -5px 0 rgb(120 52 0/.42)}
+.tl:active{box-shadow:inset 0 3px 0 rgb(120 52 0/.42);transform:translateY(1px)}
+.tl.druhe{min-height:58px;font-size:22px;color:var(--papier);background:rgb(40 33 26/.88);box-shadow:inset 0 0 0 2px rgb(245 239 228/.5)}
+.drobne{font-size:17px;color:var(--popol);line-height:1.35}
+.qr{display:none}
+.oznam{padding:14px 16px;border-radius:4px;background:rgb(13 11 9/.86);border-left:5px solid var(--ohen);font-size:18px}
+[hidden]{display:none!important}
+
+/* návod: natretý pancier */
+.navod{color:var(--hneda);background:var(--lak);padding:52px var(--okraj) 60px;scroll-margin-top:0}
+.sirka{max-width:1120px;margin:0 auto}
+.navod .veta{margin-top:12px;max-width:34em;font-size:20px}
+.kroky{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:44px}
+.krok{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}
+.cislo{font:400 92px/.78 Stencil,var(--text);color:var(--hneda);min-width:.56em}
+.krok p{margin-top:6px;max-width:30em}
+.mobil{grid-column:1/-1;margin-top:18px;border-radius:22px;background:#f6f5f8;color:#1b1b1f;font:500 16px/1.4 Roboto,system-ui,sans-serif;box-shadow:0 10px 22px rgb(60 38 6/.34);overflow:hidden}
+.okno{padding:20px 20px 12px}
+.okno b{display:block;font-weight:600;font-size:18px;margin-bottom:4px}
+.rad{display:flex;align-items:center;gap:12px}
+.rad img{width:44px;height:44px;border-radius:11px}
+.volby{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.volby span{padding:9px 14px;border-radius:20px;color:#5d5d66}
+.volby .tu,.rad .tu{color:#0b57d0;font-weight:600;border-radius:20px;padding:9px 14px;box-shadow:0 0 0 3px var(--ohen)}
+.lista{padding:14px 12px 14px 18px;justify-content:space-between}
+.prepinac{margin-top:14px;padding:14px 20px;border-top:1px solid #dcdbe2;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prepinac i{flex:none;width:50px;height:30px;border-radius:15px;background:#0b57d0;box-shadow:0 0 0 3px var(--ohen);position:relative}
+.prepinac i::after{content:"";position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff}
+.hra{background:#0d0b09}
+
+/* keď sa niečo zasekne */
+.pomoc{margin-top:56px;max-width:46em}
+.pomoc h3{margin-bottom:10px}
+details{border-top:2px solid rgb(38 27 14/.38)}
+details:last-child{border-bottom:2px solid rgb(38 27 14/.38)}
+summary{padding:15px 34px 15px 0;font-size:20px;font-weight:700;cursor:pointer;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;margin-top:-8px;border:solid var(--hneda);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);margin-top:-3px}
+details p{padding:0 0 18px;max-width:36em}
+
+/* o hre */
+.ohre{padding:64px 0 56px}
+.ohre .text{padding:0 var(--okraj)}
+.ohre .veta{margin-top:14px;max-width:33em;font-size:21px;color:var(--papier)}
+.pas{display:grid;grid-auto-flow:column;grid-auto-columns:min(86vw,560px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px var(--okraj) 14px;scroll-padding:var(--okraj);scrollbar-width:none}
+.pas::-webkit-scrollbar{display:none}
+.pas figure{scroll-snap-align:start}
+.pas img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.pas figcaption{margin-top:9px;font-size:18px;color:var(--popol)}
+.rodicia{margin-top:36px;padding-left:18px;border-left:5px solid var(--lak);max-width:36em}
+.rodicia p{margin-top:6px;color:var(--popol)}
+footer{padding:0 var(--okraj) max(30px,env(safe-area-inset-bottom));color:var(--popol);font-size:16px}
+footer p{max-width:44em}
+
+@media (min-width:900px){
+ .uvod{min-height:min(100svh,900px);padding:44px max(48px,calc(50vw - 560px)) 48px;justify-content:center;gap:34px}
+ .uvod picture img{object-position:70% 50%}
+ .uvod::after{inset:0;height:auto;background:linear-gradient(90deg,rgb(13 11 9/.93) 18%,rgb(13 11 9/.55) 42%,transparent 66%)}
+ .logo{width:430px}
+ .pocitac .qr{display:flex;gap:22px;align-items:center}
+ .qr svg{width:210px;height:210px;flex:none;border-radius:4px}
+ .qr p{font-size:23px;line-height:1.3;max-width:9em}
+ .pocitac .tl.hlavne{min-height:0;padding:0;justify-content:start;background:none;box-shadow:none;color:var(--popol);font:600 17px/1.4 var(--text);text-decoration:underline;text-underline-offset:4px}
+ .navod{padding-top:72px;padding-bottom:80px}
+ .kroky{grid-template-columns:1fr 1fr;gap:56px 64px}
+ .krok{grid-template-rows:auto 1fr}
+ .krok>div:nth-child(2){min-height:7.2em}
+ .cislo{font-size:124px}
+ .ohre .text,footer{padding-left:max(48px,calc(50vw - 560px));padding-right:48px}
+ .pas{padding-left:max(48px,calc(50vw - 560px));scroll-padding:max(48px,calc(50vw - 560px))}
+}
+@media (prefers-reduced-motion:no-preference){
+ .stahuje .tu,.stahuje .prepinac i{animation:tu 1.5s ease-in-out 5}
+ @keyframes tu{50%{box-shadow:0 0 0 8px rgb(255 147 32/.45)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="uvod">
+  <picture>
+    <source media="(min-width:900px)" srcset="../o/hero-d.webp">
+    <img src="../o/hero-m.webp" alt="" width="900" height="1350" fetchpriority="high">
+  </picture>
+  <div>
+    <h1><img class="logo" src="../o/logo.webp" alt="The Last Tiger" width="800" height="393"></h1>
+    <p class="podlogo" id="podlogo">Posledný Tiger bráni Oblúk slávy.<br>Vydržíte 150 vĺn?</p>
+  </div>
+  <div class="akcia">
+    <p class="oznam" id="oznam" hidden></p>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" class="segno"><title>QR kód na stiahnutie hry</title><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#0d0b09" d="M3 3.5h7m2 0h6m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h4m2 0h1m1 0h2m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m2 0h2m2 0h2m2 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h4m7 0h2m-21 1h1m5 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h2m2 0h3m-28 1h1m1 0h1m1 0h2m2 0h3m2 0h3m1 0h3m3 0h2m1 0h2m-27 1h1m1 0h2m1 0h1m5 0h4m2 0h1m1 0h1m1 0h2m-16 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-25 1h1m1 0h1m2 0h3m2 0h1m1 0h3m4 0h1m1 0h2m4 0h1m-28 1h1m1 0h2m10 0h2m2 0h6m2 0h2m-29 1h3m2 0h3m1 0h4m2 0h2m6 0h4m-26 1h5m3 0h1m1 0h2m1 0h2m2 0h3m1 0h2m2 0h1m1 0h1m-29 1h2m3 0h2m4 0h1m5 0h1m7 0h2m-27 1h2m1 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h4m1 0h3m1 0h3m-29 1h4m1 0h2m1 0h1m1 0h3m2 0h1m1 0h3m2 0h4m2 0h1m-29 1h1m1 0h1m1 0h2m1 0h1m5 0h1m1 0h2m1 0h1m1 0h2m2 0h1m-25 1h1m1 0h1m1 0h3m7 0h1m2 0h1m1 0h6m1 0h3m-21 1h2m4 0h2m4 0h1m3 0h2m-26 1h7m2 0h1m2 0h1m2 0h2m2 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m3 0h1m3 0h1m5 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h1m2 0h7m2 0h1m-29 1h1m1 0h3m1 0h1m4 0h6m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h2m1 0h8m-28 1h1m5 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h5m1 0h1m-29 1h7m1 0h1m2 0h4m2 0h3m2 0h2m2 0h1"/></svg>
+<p>Namierte fotoaparát mobilu na kód a hru si stiahnete.</p></div>
+    <a class="tl" id="pripojit" href="#" hidden>Pripojiť sa do hry</a>
+    <a class="tl hlavne" id="stiahnut" href="https://github.com/mpmontech-boop/mpmontech-boop.github.io/releases/latest/download/TheLastTiger.apk" download>Stiahnuť hru</a>
+    <p class="drobne" id="drobne">Pre Android 7 a novší. Appka má 27 MB, zvyšok hry (143 MB) si po otvorení stiahne sama.</p>
+  </div>
+</header>
+
+<main>
+<section class="navod" id="navod" tabindex="-1">
+ <div class="sirka">
+  <h2>Takto ju nainštalujete</h2>
+  <p class="veta">Hra nie je z obchodu Google Play, preto sa mobil pri prvej inštalácii pýta na povolenie. Oranžovo je označené, kam ťuknúť.</p>
+  <ol class="kroky">
+   <li class="krok">
+    <div class="cislo" aria-hidden="true">1</div>
+    <div><h3>Otvorte stiahnutý súbor</h3><p>Ak sa mobil najprv opýta, či chcete súbor stiahnuť, potvrďte to.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="rad lista"><span>TheLastTiger.apk<br><small>Stiahnuté, 27 MB</small></span><span class="tu">Otvoriť</span></div></div>
+   </li>
+   <li class="krok">
+    <div class="cislo" aria-hidden="true">2</div>
+    <div><h3>Povoľte inštaláciu</h3><p>Ťuknite na Nastavenia, zapnite prepínač a vráťte sa šípkou späť. Pýta sa to len prvýkrát.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="okno">Telefón z bezpečnostných dôvodov nepovoľuje inštalovať neznáme aplikácie z tohto zdroja.<div class="volby"><span>Zrušiť</span><span class="tu">Nastavenia</span></div></div><div class="prepinac"><span>Povoliť z tohto zdroja</span><i></i></div></div>
+   </li>
+   <li class="krok">
+    <div class="cislo" aria-hidden="true">3</div>
+    <div><h3>Nainštalujte appku</h3><p>Ak Google ponúkne kontrolu aplikácie, nechajte ju prebehnúť. Trvá pár sekúnd.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="okno"><div class="rad"><img src="../o/ikona.png" alt="" width="44" height="44" loading="lazy"><b>The Last Tiger</b></div><p>Chcete nainštalovať túto aplikáciu?</p><div class="volby"><span>Zrušiť</span><span class="tu">Inštalovať</span></div></div></div>
+   </li>
+   <li class="krok">
+    <div class="cislo" aria-hidden="true">4</div>
+    <div><h3>Otvorte hru</h3><p>Hra sa stiahne sama a hneď sa spustí. Potom sa dá hrať aj bez internetu.</p></div>
+    <div class="mobil hra" aria-hidden="true"><img src="../o/appka.webp" alt="" width="800" height="420" loading="lazy"></div>
+   </li>
+  </ol>
+
+  <div class="pomoc" id="pomoc">
+   <h3>Keď sa niečo zasekne</h3>
+   <details><summary>Samsung inštaláciu zablokoval</summary><p>V Nastaveniach mobilu otvorte Zabezpečenie a ochrana súkromia a vypnite Automatické blokovanie (Auto Blocker). Po nainštalovaní hry ho znova zapnite.</p></details>
+   <details><summary>Google Play Protect inštaláciu zastavil</summary><p>Ak píše, že appku nepozná alebo že jej vývojára ešte neoveril, ťuknite na Ďalšie podrobnosti a na Napriek tomu inštalovať. Ak by písal, že je škodlivá, neinštalujte ju a stiahnite hru znova z tejto stránky.</p></details>
+   <details><summary>Mám starší Android a prepínač tam nie je</summary><p>Na Androide 7 otvorte Nastavenia, Zabezpečenie a zapnite Neznáme zdroje. Po nainštalovaní hry ich znova vypnite.</p></details>
+   <details><summary>Neviem nájsť stiahnutý súbor</summary><p>Otvorte v mobile appku Súbory, v nej priečinok Stiahnuté, a ťuknite na TheLastTiger.apk.</p></details>
+   <details><summary>Appka vraj nie je kompatibilná s mobilom</summary><p>Máte starší typ mobilu. Pre ten je tu <a href="https://github.com/mpmontech-boop/mpmontech-boop.github.io/releases/latest/download/TheLastTiger-starsie-mobily.apk">verzia pre staršie mobily</a>. Postup je rovnaký.</p></details>
+   <details><summary>Ťukám na Stiahnuť a nič sa nedeje</summary><p>Stránka je asi otvorená vnútri Messengera alebo Instagramu. Ťuknite vpravo hore na tri bodky a vyberte Otvoriť v prehliadači.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="ohre">
+ <div class="text">
+  <h2>Čo Vás čaká</h2>
+  <p class="veta">Berlín, Tunisko, Kursk a Ardeny. S každou vlnou je nepriateľov viac a hrajú múdrejšie, preto si za mince vylepšujete delo, pancier aj motor. S kamarátmi sa stretnete v jednej bitke až ôsmi, stačí naskenovať kód.</p>
+ </div>
+ <div class="pas" tabindex="0" aria-label="Obrázky z hry"><figure><img src="../o/tunisko.webp" alt="" width="1120" height="630" loading="lazy"><figcaption>Tunisko, vojaci bežia pri Vašom tanku</figcaption></figure><figure><img src="../o/berlin.webp" alt="" width="1120" height="630" loading="lazy"><figcaption>Berlín, apríl 1945</figcaption></figure><figure><img src="../o/kursk.webp" alt="" width="1120" height="630" loading="lazy"><figcaption>Kursk, na pomoc prišiel druhý tank</figcaption></figure><figure><img src="../o/ardeny.webp" alt="" width="1120" height="630" loading="lazy"><figcaption>Ardeny v snehu</figcaption></figure><figure><img src="../o/garaz.webp" alt="" width="1120" height="630" loading="lazy"><figcaption>Garáž, kde Tigra vylepšujete a maskujete</figcaption></figure></div>
+ <div class="text"><div class="rodicia"><h3>Pre rodičov</h3><p>V hre nie sú reklamy ani platby a netreba sa registrovať. Hra o hráčovi nič nezbiera. Zápas s kamarátmi prebieha len medzi mobilmi na jednej WiFi, nie s cudzími ľuďmi na internete.</p></div></div>
+</section>
+</main>
+<footer><p>Verzia 1.2. Ďalšie verzie sa v hre stiahnu samy. Použité licencie nájdete v hre v nastaveniach.</p></footer>
+
+<script>
+(function(){
+ var d=document,h=d.documentElement,ua=navigator.userAgent,$=function(i){return d.getElementById(i)};
+ var android=/Android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>1),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ var vnutri=/FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+ var st=$('stiahnut'),oz=$('oznam'),skusene=false;
+ function oznam(t){oz.textContent=t;oz.hidden=false}
+ if(!android&&!ios)h.classList.add('pocitac');
+ if(ios){oznam('Hra je len pre Android, na iPhone ani iPad sa nainštalovať nedá. Pošlite odkaz niekomu s Androidom.');st.hidden=true;$('drobne').hidden=true}
+ var m=/^#([0-9]{1,3}\.[0-9A-Fa-f]{8}\.[0-9]{4})$/.exec(location.hash);
+ if(m&&!ios){
+  $('podlogo').textContent='Kamarát Vás volá do boja.';
+  if(android){
+   var p=$('pripojit');p.hidden=false;
+   p.href='intent://hra/'+m[1]+'#Intent;scheme=lasttiger;package=sk.synovec.lasttiger;S.browser_fallback_url='+encodeURIComponent(st.href)+';end';
+   st.classList.add('druhe');st.textContent='Ešte nemám hru, stiahnuť';
+   $('drobne').textContent='Obaja musíte byť na rovnakej WiFi. Po nainštalovaní hry naskenujte kamarátov kód ešte raz.';
+  }
+ }
+ st.addEventListener('click',function(e){
+  if(android&&vnutri&&!skusene){
+   e.preventDefault();skusene=true;
+   location.href='intent://'+location.host+'/tiger/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+   oznam('Stránku treba otvoriť v prehliadači: ťuknite vpravo hore na tri bodky a vyberte Otvoriť v prehliadači.');return;
+  }
+  if(!android)return;
+  h.classList.add('stahuje');st.textContent='Sťahuje sa';
+  setTimeout(function(){$('navod').scrollIntoView();$('navod').focus({preventScroll:true})},900);
+  setTimeout(function(){st.textContent='Stiahnuť znova'},9000);
+ });
+})();
+</script>
+</body>
+</html>

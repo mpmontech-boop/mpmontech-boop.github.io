@@ -145,21 +145,26 @@ footer p{max-width:44em}
   <ol class="kroky">
    <li class="krok">
     <div class="cislo" aria-hidden="true">1</div>
-    <div><h3>Otvorte stiahnutý súbor</h3><p>Ak sa mobil najprv opýta, či chcete súbor stiahnuť, potvrďte to.</p></div>
-    <div class="mobil" aria-hidden="true"><div class="rad lista"><span>TheLastTiger.apk<br><small>Stiahnuté, 27 MB</small></span><span class="tu">Otvoriť</span></div></div>
+    <div><h3>Potvrďte stiahnutie</h3><p>Toto upozornenie píše Chrome pri každej appke, ktorá nie je z Google Play.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="okno"><b>Súbor môže byť škodlivý</b>Chcete súbor TheLastTiger.apk napriek tomu stiahnuť?<div class="volby"><span>Zrušiť</span><span class="tu">Napriek tomu stiahnuť</span></div></div></div>
    </li>
    <li class="krok">
     <div class="cislo" aria-hidden="true">2</div>
-    <div><h3>Povoľte inštaláciu</h3><p>Ťuknite na Nastavenia, zapnite prepínač a vráťte sa šípkou späť. Pýta sa to len prvýkrát.</p></div>
-    <div class="mobil" aria-hidden="true"><div class="okno">Telefón z bezpečnostných dôvodov nepovoľuje inštalovať neznáme aplikácie z tohto zdroja.<div class="volby"><span>Zrušiť</span><span class="tu">Nastavenia</span></div></div><div class="prepinac"><span>Povoliť z tohto zdroja</span><i></i></div></div>
+    <div><h3>Otvorte stiahnutý súbor</h3><p>Ak okienko rýchlo zmizlo, ťuknite v Chrome vpravo hore na tri bodky a na Stiahnuté súbory.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="rad lista"><span>TheLastTiger.apk<br><small>Stiahnuté, 27 MB</small></span><span class="tu">Otvoriť</span></div></div>
    </li>
    <li class="krok">
     <div class="cislo" aria-hidden="true">3</div>
+    <div><h3>Povoľte inštaláciu</h3><p>Ťuknite na Nastavenia, zapnite prepínač a vráťte sa šípkou späť. Ak sa inštalácia nespustí sama, otvorte súbor ešte raz.</p></div>
+    <div class="mobil" aria-hidden="true"><div class="okno">Telefón z bezpečnostných dôvodov nepovoľuje inštalovať neznáme aplikácie z tohto zdroja.<div class="volby"><span>Zrušiť</span><span class="tu">Nastavenia</span></div></div><div class="prepinac"><span>Povoliť z tohto zdroja</span><i></i></div></div>
+   </li>
+   <li class="krok">
+    <div class="cislo" aria-hidden="true">4</div>
     <div><h3>Nainštalujte appku</h3><p>Ak Google ponúkne kontrolu aplikácie, nechajte ju prebehnúť. Trvá pár sekúnd.</p></div>
     <div class="mobil" aria-hidden="true"><div class="okno"><div class="rad"><img src="o/ikona.png" alt="" width="44" height="44" loading="lazy"><b>The Last Tiger</b></div><p>Chcete nainštalovať túto aplikáciu?</p><div class="volby"><span>Zrušiť</span><span class="tu">Inštalovať</span></div></div></div>
    </li>
    <li class="krok">
-    <div class="cislo" aria-hidden="true">4</div>
+    <div class="cislo" aria-hidden="true">5</div>
     <div><h3>Otvorte hru</h3><p>Hra sa stiahne sama a hneď sa spustí. Potom sa dá hrať aj bez internetu.</p></div>
     <div class="mobil hra" aria-hidden="true"><img src="o/appka.webp" alt="" width="800" height="420" loading="lazy"></div>
    </li>
@@ -193,7 +198,7 @@ footer p{max-width:44em}
  var d=document,h=d.documentElement,ua=navigator.userAgent,$=function(i){return d.getElementById(i)};
  var android=/Android/i.test(ua)||(/Linux/.test(ua)&&navigator.maxTouchPoints>1),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
  var vnutri=/FBAN|FBAV|FB_IAB|Instagram|MicroMessenger|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
- var st=$('stiahnut'),oz=$('oznam'),skusene=false;
+ var st=$('stiahnut'),oz=$('oznam'),skusene=false,rukou=false;
  function oznam(t){oz.textContent=t;oz.hidden=false}
  if(!android&&!ios)h.classList.add('pocitac');
  if(ios){oznam('Hra je len pre Android, na iPhone ani iPad sa nainštalovať nedá. Pošlite odkaz niekomu s Androidom.');st.hidden=true;$('drobne').hidden=true}
@@ -207,7 +212,9 @@ footer p{max-width:44em}
    $('drobne').textContent='Obaja musíte byť na rovnakej WiFi. Po nainštalovaní hry naskenujte kamarátov kód ešte raz.';
   }
  }
+ addEventListener('touchmove',function(){rukou=true},{passive:true});
  st.addEventListener('click',function(e){
+  rukou=false;
   if(android&&vnutri&&!skusene){
    e.preventDefault();skusene=true;
    location.href='intent://'+location.host+'/tiger/#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
@@ -215,8 +222,12 @@ footer p{max-width:44em}
   }
   if(!android)return;
   h.classList.add('stahuje');st.textContent='Sťahuje sa';
-  setTimeout(function(){$('navod').scrollIntoView();$('navod').focus({preventScroll:true})},900);
   setTimeout(function(){st.textContent='Stiahnuť znova'},9000);
+  // okno prehliadača posun preruší, preto sa skúša, kým sa návod naozaj neukáže alebo kým používateľ neposunie stránku sám
+  var n=0,t=setInterval(function(){
+   if(++n>25||rukou||$('navod').getBoundingClientRect().top<60){clearInterval(t);return}
+   $('navod').scrollIntoView();
+  },900);
  });
 })();
 </script>
